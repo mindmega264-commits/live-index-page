@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Muqadas ??</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      color: #4a2e38;
+      background: linear-gradient(160deg, #fff5f8 0%, #ffe1eb 55%, #fff6e6 100%);
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.55;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.5; }
+      100% {
+        transform: translateY(-115vh) translateX(24px) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Multi-page slides */
+    .slide {
+      display: none;
+      animation: fadeSlideIn 0.55s ease forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #ecc68d;
+      color: #b57c2a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 9vw, 48px);
+      line-height: 1.15;
+      color: #c23b68;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 24px;
+      color: #b3325c;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: #7c4b5c;
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #f7cddb;
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 28px rgba(179, 50, 92, 0.12);
+      margin-bottom: 18px;
+    }
+
+    .card p {
+      font-size: 15.5px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Animated heart/cake icon */
+    .pulse-icon {
+      font-size: 56px;
+      display: inline-block;
+      margin-bottom: 12px;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Reasons grid */
+    .reason-item {
+      background: #fff7fa;
+      border: 1px solid #f4cad8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .reason-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Romantic Roman Urdu Letter */
+    .letter-box {
+      background: #fffaf3;
+      border: 1.5px dashed #d4a359;
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.85;
+      color: #4a2e38;
+    }
+
+    .letter-box .salutation {
+      font-weight: 700;
+      color: #b3325c;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .letter-box .signature {
+      margin-top: 12px;
+      font-weight: 700;
+      color: #b3325c;
+      text-align: right;
+    }
+
+    .letter-line {
+      margin-bottom: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 300px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 999px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #d94c7a, #f06d97);
+      box-shadow: 0 8px 18px rgba(217, 76, 122, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #e79ab3;
+      background: #ffffff;
+      color: #b3325c;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, #d94c7a, #f06d97);
+      color: #ffffff;
+      border: none;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #eab8c9;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dot.active {
+      background: #c23b68;
+      transform: scale(1.25);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #8b5a6b;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-bg" id="floating-bg"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="page-wrapper">
+    <!-- PAGE 1: WELCOME -->
+    <section class="slide active" id="slide-0">
+      <div class="badge">? Today Is Special ?</div>
+      <div class="pulse-icon">??</div>
+      <h1>Happy Birthday, Muqadas ??</h1>
+      <p class="subtitle">A little animated surprise made just for you</p>
+
+      <div class="card">
+        <p>
+          Happy Birthday, my love! Today is all about celebrating your smile,
+          your kindness, and how much brighter you make my world every single day.
+        </p>
+        <p>Tap below to celebrate and swipe through your pages! ??</p>
+        <button class="btn" id="start-magic-btn" type="button">?? Burst Confetti</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: WHY YOU'RE SPECIAL -->
+    <section class="slide" id="slide-1">
+      <div class="badge">?? Page 2 of 4 ??</div>
+      <h2>Why I Love You</h2>
+      <p class="subtitle">Just a few things that make Muqadas unforgettable</p>
+
+      <div class="card">
+        <div class="reason-item">?? <strong>Your Smile:</strong> It instantly fixes my worst days and brings peace to my heart.</div>
+        <div class="reason-item">? <strong>Your Kindness:</strong> The way you care so deeply makes you truly one of a kind.</div>
+        <div class="reason-item">?? <strong>Your Laugh:</strong> My favorite sound in the entire world—never stop smiling.</div>
+        <div class="reason-item">?? <strong>Your Presence:</strong> Even quiet moments feel magical when I'm with you.</div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ROMAN URDU LETTER (10 LINES) -->
+    <section class="slide" id="slide-2">
+      <div class="badge">?? Page 3 of 4 ??</div>
+      <h2>Ek Khat Tumhare Naam</h2>
+      <p class="subtitle">Dil ki gehraiyon se, sirf Muqadas ke liye</p>
+
+      <div class="card">
+        <div class="letter-box">
+          <div class="salutation">Meri Pyaari Muqadas,</div>
+          <p class="letter-line">1. Happy Birthday Muqadas, meri zindagi ki sab se khoobsurat roshni ho tum.</p>
+          <p class="letter-line">2. Jab se tum meri zindagi mein aayi ho, har din ek pyare khwab jaisa lagta hai.</p>
+          <p class="letter-line">3. Tumhari ek muskurahat meri saari thakan aur pareshaniyan door kar deti hai.</p>
+          <p class="letter-line">4. Muqadas, tumhara naam lena hi mere dil ko sukoon aur khushi se bhar deta hai.</p>
+          <p class="letter-line">5. Main har roz dua karta hoon ke tumhari zindagi hamesha khushiyon se mehakti rahe.</p>
+          <p class="letter-line">6. Tum sirf meri mohabbat nahi, meri sab se achi dost aur mera ghar ho.</p>
+          <p class="letter-line">7. Chahe waqt kaisa bhi ho, mera dil hamesha sirf tumhara hi saath chahta hai.</p>
+          <p class="letter-line">8. Tumhari har choti si baat aur har hansi mere liye duniya ki sab se qeemti cheez hai.</p>
+          <p class="letter-line">9. Aaj ke is khaas din par wada hai ke main hamesha tumhara haath thaam kar rahoonga.</p>
+          <p class="letter-line">10. Hamesha khush raho meri jaan Muqadas, main tumse bepanah mohabbat karta hoon. ??</p>
+          <div class="signature">— Hamesha Tumhara ??</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: FINAL WISH -->
+    <section class="slide" id="slide-3">
+      <div class="badge">?? Page 4 of 4 ??</div>
+      <div class="pulse-icon">??</div>
+      <h2>Make A Wish, Muqadas!</h2>
+      <p class="subtitle">May all your dreams come true this year</p>
+
+      <div class="card">
+        <p>
+          Close your eyes, make your sweetest birthday wish, and tap the button below
+          for a giant birthday celebration!
+        </p>
+        <button class="btn" id="final-wish-btn" type="button">?? Celebrate Muqadas!</button>
+      </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-bar" aria-label="Page navigation">
+      <button class="nav-btn" id="prev-btn" type="button" disabled>? Back</button>
+      <div class="dots" id="dots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+        <span class="dot" data-index="3"></span>
+      </div>
+      <button class="nav-btn primary" id="next-btn" type="button">Next ?</button>
+    </nav>
+
+    <footer class="footer">Made with all my love for Muqadas ??</footer>
+  </main>
+
+  <script>
+    // Floating Hearts Background
+    const floatingBg = document.getElementById("floating-bg");
+    const icons = ["??", "?", "??", "??", "??", "??"];
+    for (let i = 0; i < 16; i++) {
+      const span = document.createElement("span");
+      span.className = "floater";
+      span.textContent = icons[Math.floor(Math.random() * icons.length)];
+      span.style.left = Math.random() * 100 + "%";
+      span.style.fontSize = 14 + Math.random() * 14 + "px";
+      span.style.animationDuration = 10 + Math.random() * 10 + "s";
+      span.style.animationDelay = -Math.random() * 18 + "s";
+      floatingBg.appendChild(span);
+    }
+
+    // Confetti Engine
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    const colors = ["#d94c7a", "#f78fb3", "#d4a359", "#ffd166", "#ff6b81", "#ffffff"];
+
+    function resize() {
+      canvas.width = window.innerWidth || document.documentElement.clientWidth || 360;
+      canvas.height = window.innerHeight || document.documentElement.clientHeight || 640;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function addBurst(count = 80, originYRatio = 0.35) {
+      const cx = canvas.width / 2;
+      const cy = canvas.height * originYRatio;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 8;
+        pieces.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.5,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.22,
+          life: 1
+        });
+      }
+    }
+
+    function sideCannons() {
+      for (let i = 0; i < 45; i++) {
+        pieces.push({
+          x: 0,
+          y: canvas.height * 0.7,
+          vx: 4 + Math.random() * 8,
+          vy: -(6 + Math.random() * 9),
+          w: 7,
+          h: 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+        pieces.push({
+          x: canvas.width,
+          y: canvas.height * 0.7,
+          vx: -(4 + Math.random() * 8),
+          vy: -(6 + Math.random() * 9),
+          w: 7,
+          h: 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces = pieces.filter((p) => p.y < canvas.height + 24 && p.life > 0.02);
+
+      for (const p of pieces) {
+        p.vy += 0.14;
+        p.vx *= 0.99;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > canvas.height * 0.85) p.life -= 0.025;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+    setTimeout(() => sideCannons(), 250);
+
+    // Multi-Page Navigation
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      nextBtn.textContent = current === slides.length - 1 ? "Done ??" : "Next ?";
+
+      if (current === 2) addBurst(50, 0.3);
+      if (current === 3) sideCannons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    prevBtn.addEventListener("click", () => showSlide(current - 1));
+    nextBtn.addEventListener("click", () => showSlide(current + 1));
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => showSlide(Number(dot.dataset.index)));
+    });
+
+    // Buttons
+    document.getElementById("start-magic-btn").addEventListener("click", () => {
+      sideCannons();
+      addBurst(70, 0.35);
+    });
+
+    document.getElementById("final-wish-btn").addEventListener("click", () => {
+      sideCannons();
+      addBurst(120, 0.35);
+    });
+  </script>
+</body>
+</html>
